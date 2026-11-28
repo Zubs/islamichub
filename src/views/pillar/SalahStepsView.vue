@@ -25,6 +25,13 @@
       <p class="guide-review">{{ c('header.review') }}</p>
 
       <ContentSections :sections="sections" :c="c" :untranslated="untranslated">
+        <template #steps>
+          <div class="guide-links">
+            <RouterLink to="/prayer/wudu" class="btn btn-secondary">{{
+              $t('prayerGuides.wudu')
+            }}</RouterLink>
+          </div>
+        </template>
         <template #next>
           <div class="guide-links">
             <RouterLink to="/prayer/adhan" class="btn btn-primary">{{

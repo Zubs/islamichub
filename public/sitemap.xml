@@ -102,6 +102,20 @@
     </url>
 
     <url>
+        <loc>https://islamichub.xyz/prayer/wudu</loc>
+        <lastmod>2026-11-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://islamichub.xyz/prayer/ghusl</loc>
+        <lastmod>2026-11-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://islamichub.xyz/prayer/adhan</loc>
         <lastmod>2026-10-17</lastmod>
         <changefreq>monthly</changefreq>

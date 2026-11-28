@@ -6,6 +6,10 @@ import adhanSections from '@/data/adhanSections.js'
 import adhanContent from '@/data/content/adhan/en.js'
 import stepSections from '@/data/salahStepsSections.js'
 import stepContent from '@/data/content/salahSteps/en.js'
+import wuduSections from '@/data/wuduSections.js'
+import wuduContent from '@/data/content/wudu/en.js'
+import ghuslSections from '@/data/ghuslSections.js'
+import ghuslContent from '@/data/content/ghusl/en.js'
 import pillarsContent from '@/data/content/pillars/en.js'
 import toolsContent from '@/data/content/tools/en.js'
 import { hadithRefsIn } from '@/utils/hadithRefs.js'
@@ -18,6 +22,8 @@ const REFERENCE = /Qur'an \d+:\d+|(Sahih Bukhari|Sahih Muslim|Abu Dawud|Al-Tirmi
 const GUIDES = [
   ['adhan', adhanSections, adhanContent],
   ['how-to-pray', stepSections, stepContent],
+  ['wudu', wuduSections, wuduContent],
+  ['ghusl', ghuslSections, ghuslContent],
 ]
 
 function referencesOf(section) {
@@ -314,5 +320,49 @@ describe('navigation', () => {
     const { wrapper } = await open('/')
 
     expect(wrapper.findAll('.footer-col a')).toHaveLength(8)
+  })
+})
+
+describe('wudu and ghusl guides', () => {
+  it('links both guides from the prayer page and links wudu from the prayer guide', async () => {
+    const { wrapper: prayer } = await open('/prayer')
+    expect(prayer.find('a[href="/prayer/wudu"]').exists()).toBe(true)
+    expect(prayer.find('a[href="/prayer/ghusl"]').exists()).toBe(true)
+
+    const { wrapper: salah } = await open('/prayer/how-to-pray')
+    expect(salah.find('a[href="/prayer/wudu"]').exists()).toBe(true)
+  })
+
+  it('shows wudu steps in order with illustrations, obligatory/sunnah labels, differences, nullifiers, and tayammum', async () => {
+    const { wrapper } = await open('/prayer/wudu')
+    const steps = wrapper.findAll('.section-step')
+
+    expect(steps).toHaveLength(10)
+    steps.forEach((step, index) => {
+      expect(step.find('.section-step-number').text()).toBe(`Step ${index + 1}`)
+      expect(step.find('.prayer-figure').attributes('aria-label')).toBeTruthy()
+      expect(step.find('.section-step-heading').text()).toMatch(/Obligatory|Sunnah/)
+    })
+
+    expect(wrapper.findAll('.section-positions .section-position').length).toBeGreaterThanOrEqual(2)
+    expect(wrapper.text()).toContain('What breaks wudu')
+    expect(wrapper.text()).toContain('Tayammum')
+    expect(wrapper.find('a[href="/prayer/how-to-pray"]').exists()).toBe(true)
+    expect(wrapper.find('a[href="/prayer/ghusl"]').exists()).toBe(true)
+  })
+
+  it('shows ghusl steps in order with illustrations, obligatory/sunnah labels, and differences', async () => {
+    const { wrapper } = await open('/prayer/ghusl')
+    const steps = wrapper.findAll('.section-step')
+
+    expect(steps).toHaveLength(5)
+    steps.forEach((step, index) => {
+      expect(step.find('.section-step-number').text()).toBe(`Step ${index + 1}`)
+      expect(step.find('.prayer-figure').attributes('aria-label')).toBeTruthy()
+      expect(step.find('.section-step-heading').text()).toMatch(/Obligatory|Sunnah/)
+    })
+
+    expect(wrapper.findAll('.section-positions .section-position').length).toBeGreaterThanOrEqual(2)
+    expect(wrapper.find('a[href="/prayer/wudu"]').exists()).toBe(true)
   })
 })
