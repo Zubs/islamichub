@@ -166,6 +166,16 @@ export const routes = [
     component: () => import('@/views/pillar/SalahStepsView.vue'),
   },
   {
+    path: '/prayer/wudu',
+    name: 'wudu',
+    component: () => import('@/views/pillar/WuduView.vue'),
+  },
+  {
+    path: '/prayer/ghusl',
+    name: 'ghusl',
+    component: () => import('@/views/pillar/GhuslView.vue'),
+  },
+  {
     path: '/zakat',
     name: 'zakat',
     component: () => import('@/views/pillar/ZakatView.vue'),

@@ -18,6 +18,8 @@ const PAGE_KEYS = [
   'tools',
   'adhan',
   'how-to-pray',
+  'wudu',
+  'ghusl',
   'eid',
   'qurbani',
   'prophets',

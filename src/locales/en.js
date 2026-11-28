@@ -305,6 +305,8 @@ export default {
     prayer: 'Prayer',
     adhan: 'The adhan',
     howToPray: 'How to pray',
+    wudu: 'Wudu',
+    ghusl: 'Ghusl',
   },
   contentSections: {
     step: 'Step {n}',
@@ -319,6 +321,15 @@ export default {
     sitting: 'Sitting on the left foot with the hands on the thighs',
     tashahhud: 'Sitting for the tashahhud with the right forefinger raised',
     taslim: 'Sitting and turning the head to the right and then the left for the salam',
+    hands: 'Washing both hands up to the wrists',
+    mouth: 'Rinsing the mouth with water',
+    nose: 'Drawing water into the nose and blowing it out',
+    face: 'Washing the face from hairline to chin and ear to ear',
+    arms: 'Washing the arms from fingertips up to and including the elbows',
+    head: 'Wiping the head with wet hands',
+    ears: 'Wiping the inside and outside of the ears',
+    feet: 'Washing the feet up to and including the ankles',
+    'ghusl-wash': 'Pouring water over the head and entire body',
   },
   statsOptOut: {
     donTCountMyVisits: "Don't count my visits",
@@ -1062,6 +1073,16 @@ export default {
       title: "How to Pray Salah Step by Step, with Illustrations {'|'} IslamicHub",
       description:
         'Each position of the prayer illustrated, with what to recite in Arabic, transliteration and translation: takbir, al-Fatihah, ruku‘, sujud, tashahhud and salam.',
+    },
+    wudu: {
+      title: "How to Make Wudu (Ablution) Step by Step {'|'} IslamicHub",
+      description:
+        'A step-by-step guide to wudu from Qur’an 5:6 and authentic hadith, marking what is obligatory and what is sunnah, what breaks wudu, and tayammum.',
+    },
+    ghusl: {
+      title: "How to Perform Ghusl (Ritual Bath) Step by Step {'|'} IslamicHub",
+      description:
+        'When ghusl is required and how to perform it step by step from the Qur’an and authentic hadith, marking obligatory and sunnah acts.',
     },
     prayer: {
       title: "Prayer Times, Qibla Direction & Salah Guide {'|'} IslamicHub",

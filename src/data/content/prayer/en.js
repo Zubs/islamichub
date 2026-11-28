@@ -63,6 +63,18 @@ export default {
         text: 'Every position illustrated, with what to recite in Arabic, transliteration and translation, from the takbir to the salam.',
       },
       {
+        to: '/prayer/wudu',
+        icon: '💧',
+        name: 'How to make wudu',
+        text: 'Ablution step by step from Qur’an 5:6 and authentic hadith, what is obligatory and sunnah, what breaks wudu, and tayammum.',
+      },
+      {
+        to: '/prayer/ghusl',
+        icon: '🚿',
+        name: 'How to perform ghusl',
+        text: 'When the ritual bath is required and how to perform it step by step, marking obligatory and sunnah acts.',
+      },
+      {
         to: '/prayer/adhan',
         icon: '📣',
         name: 'The adhan',
@@ -157,8 +169,8 @@ export default {
     ],
     faqs: [
       {
-        q: 'What breaks Wudu?',
-        a: "Natural discharge (urine, stool, wind), deep sleep lying down, loss of consciousness. Touching private parts: does not break Wudu per Hanafi; does break it per Shafi'i/Hanbali. Sexual intercourse requires Ghusl.",
+        q: 'How do I make Wudu and what breaks it?',
+        a: 'See the full step-by-step Wudu guide (/prayer/wudu) for how to perform ablution, what breaks it, and tayammum, or the Ghusl guide (/prayer/ghusl) for when a full ritual bath is required.',
       },
       {
         q: 'Can I pray in congregation at home?',

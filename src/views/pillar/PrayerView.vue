@@ -458,8 +458,8 @@
             {{ c('conditionsStructure.conditionsShurut') }}
           </h3>
           <div
-            v-for="c in shurut"
-            :key="c"
+            v-for="(item, i) in shurut"
+            :key="item"
             style="
               font-size: 13.5px;
               color: var(--muted);
@@ -467,7 +467,12 @@
               border-bottom: 1px solid #f5f5f5;
             "
           >
-            · {{ c }}
+            <template v-if="i === 0">
+              · {{ item }} —
+              <RouterLink to="/prayer/wudu">{{ $t('prayerGuides.wudu') }}</RouterLink> ·
+              <RouterLink to="/prayer/ghusl">{{ $t('prayerGuides.ghusl') }}</RouterLink>
+            </template>
+            <template v-else>· {{ item }}</template>
           </div>
         </div>
         <div class="card">

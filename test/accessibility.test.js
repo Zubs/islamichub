@@ -141,6 +141,8 @@ describe('Feature 37: Accessibility and loading fixes', () => {
       '/tools',
       '/prayer/adhan',
       '/prayer/how-to-pray',
+      '/prayer/wudu',
+      '/prayer/ghusl',
       '/calendar',
       '/jumuah',
       '/games',
